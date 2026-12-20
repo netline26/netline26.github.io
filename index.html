@@ -208,6 +208,26 @@ nav.desktop a:hover{background:var(--ink);color:#fff}
 .tcell small{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .tsep{font-size:clamp(30px,4vw,52px);color:var(--acc);padding-top:4px;font-weight:600}
 
+/* ---------- оплата внутри тарифов ---------- */
+.p-toggle{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:none;border-top:1px solid var(--line);padding:16px 0;cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);transition:color .2s}
+.p-toggle:hover{color:var(--ink)}
+.p-toggle .pl{font-size:20px;color:var(--acc);transition:transform .3s}
+.pcard.open .p-toggle .pl{transform:rotate(45deg)}
+.p-pay{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.p-pay-inner{padding:4px 0 8px;font-size:14px;color:var(--ink2);display:grid;gap:10px;line-height:1.55}
+.p-pay-inner b{color:var(--ink)}
+.pcard.hot .p-toggle{border-top-color:rgba(255,255,255,.2)}
+.pcard.hot .p-toggle:hover{color:#fff}
+.pcard.hot .p-pay-inner{color:rgba(255,255,255,.75)}
+.pcard.hot .p-pay-inner b{color:#fff}
+.pcard.wide{grid-column:1/-1;display:grid;grid-template-columns:1.05fr 1fr;gap:44px;padding:44px;align-items:start}
+.pcard.wide .p-name{font-size:26px}
+.pcard.wide .p-for{min-height:0;font-size:15.5px}
+.pcard.wide .p-price{margin:18px 0 8px}
+.budget-ex{display:grid;gap:12px;font-size:14.5px;color:var(--ink2)}
+.budget-ex b{color:var(--ink);font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+.pcard.hot .budget-ex b{color:var(--acc)}
+
 /* ---------- FAQ ---------- */
 .faq-list{border-top:1px solid var(--line2);max-width:860px}
 .faq-item{border-bottom:1px solid var(--line2)}
@@ -315,6 +335,7 @@ footer .logo{color:#fff;font-size:18px}
  .hstat{border-right:none;border-bottom:1px solid var(--line2);padding:20px 6px}
  .hstat:last-child{border-bottom:none}
  #hero{padding-top:130px;padding-bottom:60px}
+ .pcard.wide{grid-template-columns:1fr;gap:24px;padding:30px 20px}
  .brief-box{padding:26px 20px}
  .form-card{padding:28px 20px}
  .m-close{width:36px;height:36px}
@@ -419,9 +440,24 @@ footer .logo{color:#fff;font-size:18px}
   <div class="snum reveal"><b>06</b> Цены</div>
   <div class="sec-head reveal"><h2>Прозрачные тарифы</h2><p>Фиксированная цена в договоре до начала работ. Скрытых доплат в процессе нет: объём меняется — обсуждаем заранее.</p></div>
   <div class="price-grid">
-    <div class="pcard reveal"><div class="p-name">Лендинг</div><div class="p-for">Одна страница под рекламу или услугу</div><div class="p-price">от 25 000 ₽ <small>/ проект</small></div><ul class="p-feat"><li>Уникальный дизайн</li><li>Адаптив под все экраны</li><li>Форма заявок в панель и Telegram</li><li>Базовая SEO-настройка</li><li>Срок: от 5 дней</li></ul><a href="#contact" class="btn ghost">Обсудить</a></div>
-    <div class="pcard hot reveal"><span class="p-badge">Выбирают чаще</span><div class="p-name">Корпоративный сайт</div><div class="p-for">Многостраничный сайт компании под ключ</div><div class="p-price">от 55 000 ₽ <small>/ проект</small></div><ul class="p-feat"><li>Всё из тарифа «Лендинг»</li><li>До 10 страниц + каталог услуг</li><li>Админка для самостоятельных правок</li><li>Подключение карт и аналитики</li><li>Срок: от 10 дней</li></ul><a href="#contact" class="btn solid">Обсудить</a></div>
-    <div class="pcard reveal"><div class="p-name">Интернет-магазин</div><div class="p-for">Каталог, корзина и приём оплаты</div><div class="p-price">от 90 000 ₽ <small>/ проект</small></div><ul class="p-feat"><li>Каталог с фильтрами и корзиной</li><li>Онлайн-оплата и доставка</li><li>Панель управления заказами</li><li>Помощь с наполнением товарами</li><li>Срок: от 3 недель</li></ul><a href="#contact" class="btn ghost">Обсудить</a></div>
+    <div class="pcard reveal"><div class="p-name">Лендинг</div><div class="p-for">Одна страница под рекламу или услугу</div><div class="p-price">от 25 000 ₽ <small>/ проект</small></div><ul class="p-feat"><li>Уникальный дизайн</li><li>Адаптив под все экраны</li><li>Форма заявок в панель и Telegram</li><li>Базовая SEO-настройка</li><li>Срок: от 5 дней</li></ul><button class="p-toggle" type="button">Как проходит оплата <span class="pl">+</span></button><div class="p-pay"><div class="p-pay-inner"><div><b>Предоплата 30% — от 7 500 ₽.</b> С неё стартуем: бриф, прототип, покупка домена — оформляется на вас с первого дня.</div><div><b>Остаток 70% — от 17 500 ₽.</b> Только после приёмки готового сайта.</div><div><b>Домен</b> (от 300 ₽/год) входит в предоплату и оплачивается заранее. Хостинг — бесплатный, сайт работает без ежемесячной платы.</div></div></div><a href="#contact" class="btn ghost">Обсудить</a></div>
+    <div class="pcard hot reveal"><span class="p-badge">Выбирают чаще</span><div class="p-name">Корпоративный сайт</div><div class="p-for">Многостраничный сайт компании под ключ</div><div class="p-price">от 55 000 ₽ <small>/ проект</small></div><ul class="p-feat"><li>Всё из тарифа «Лендинг»</li><li>До 10 страниц + каталог услуг</li><li>Админка для самостоятельных правок</li><li>Подключение карт и аналитики</li><li>Срок: от 10 дней</li></ul><button class="p-toggle" type="button">Как проходит оплата <span class="pl">+</span></button><div class="p-pay"><div class="p-pay-inner"><div><b>Предоплата 30% — от 16 500 ₽.</b> Бриф, структура всех страниц, покупка домена — оформляется на вас.</div><div><b>Остаток 70% — от 38 500 ₽.</b> После приёмки всех страниц.</div><div><b>Домен</b> (от 300 ₽/год) входит в предоплату и оплачивается заранее. Хостинг — бесплатный.</div></div></div><a href="#contact" class="btn solid">Обсудить</a></div>
+    <div class="pcard reveal"><div class="p-name">Интернет-магазин</div><div class="p-for">Каталог, корзина и приём оплаты</div><div class="p-price">от 90 000 ₽ <small>/ проект</small></div><ul class="p-feat"><li>Каталог с фильтрами и корзиной</li><li>Онлайн-оплата и доставка</li><li>Панель управления заказами</li><li>Помощь с наполнением товарами</li><li>Срок: от 3 недель</li></ul><button class="p-toggle" type="button">Как проходит оплата <span class="pl">+</span></button><div class="p-pay"><div class="p-pay-inner"><div><b>Предоплата 30% — от 27 000 ₽.</b> Анализ ниши, структура каталога, покупка домена — оформляется на вас.</div><div><b>Остаток 70% — от 63 000 ₽.</b> После приёмки магазина с наполнением.</div><div><b>Домен</b> (от 300 ₽/год) входит в предоплату и оплачивается заранее. Оплата карт — подключаем на ваших реквизитах.</div></div></div><a href="#contact" class="btn ghost">Обсудить</a></div>
+  </div>
+  <div class="pcard wide reveal">
+    <div>
+      <div class="p-name">Подберём под ваш бюджет</div>
+      <p class="p-for">Готового прайса на всё в мире не бывает. Называете сумму, которую готовы вложить, — я честно говорю, что за эти деньги реально, а что нет. Без обещаний «всё сразу за копейки».</p>
+      <div class="p-price">? ₽ <small>/ называете вы</small></div>
+      <div class="budget-ex"><div><b>Как платим</b> Предоплата 30% — старт работ и покупка домена (входит в предоплату). Остаток 70% — после приёмки.</div></div>
+      <a href="#contact" class="btn ghost" style="margin-top:18px">Назвать бюджет</a>
+    </div>
+    <div class="budget-ex">
+      <div><b>≈ 5 000–7 000 ₽</b> — простая визитка: аккуратная готовая основа под ваш бренд, ваши тексты и фото, форма заявок. Без сложных анимаций и калькуляторов — но сайт настоящий, не страница-визитка из конструктора.</div>
+      <div><b>от 25 000 ₽</b> — уникальный лендинг: дизайн с нуля, анимации, каталог услуг, настройка под рекламу.</div>
+      <div><b>от 100 000 ₽</b> — магазин или сервис: каталог, онлайн-оплата, личный кабинет, интеграции под ваш процесс.</div>
+      <div><b>500 000 ₽ и больше</b> — серьёзная разработка: собственная панель управления, API-интеграции, много ролей. Да, за эти деньги мы сделаем не одну страницу, а полноценную систему.</div>
+    </div>
   </div>
   <p class="price-note">Дополнительно: поддержка и доработки — от 3 000 ₽/мес · настройка рекламы — от 10 000 ₽/мес. До 31.12 визитка «под ключ» — 9 900 ₽ вместо 14 900.</p>
 </div></section>
@@ -569,13 +605,19 @@ var faqs=[
 {q:'Смогу ли я менять сайт сам?',a:'Да. Для многостраничных сайтов делаю простую админку и записываю видеоинструкцию: как поменять цены, добавить новость или фото. Обычно на освоение уходит 15 минут.'},
 {q:'Куда будут приходить заявки с сайта?',a:'Заявка попадёт в защищённую панель заявок NETLINE. Дополнительно можно настроить уведомления в Telegram и сообщения в VK.'},
 {q:'Что если сайт понадобится доработать через полгода?',a:'Первый месяц после запуска поддержка бесплатная, дальше — по тарифу от 3 000 ₽/мес или по разовым правкам.'},
-{q:'Работаете по договору и с самозанятыми?',a:'Да, работаю официально как самозанятый: договор, чек, поэтапная оплата 50/50. Для юридических лиц — полный комплект закрывающих документов.'}];
+{q:'Работаете по договору и с самозанятыми?',a:'Да, работаю официально как самозанятый: договор, чек. Оплата поэтапная: 30% предоплата (с неё старт работ и покупка домена — он ваш с первого дня), 70% — после приёмки готового сайта. Для юридических лиц — полный комплект закрывающих документов.'}];
 var fl=document.getElementById('faqList');
 faqs.forEach(function(f){var d=document.createElement('div');d.className='faq-item reveal';
 d.innerHTML='<button class="faq-q" type="button">'+f.q+'<span class="pl">+</span></button><div class="faq-a"><p>'+f.a+'</p></div>';fl.appendChild(d);io.observe(d);});
 fl.addEventListener('click',function(e){var q=e.target.closest('.faq-q');if(!q)return;var item=q.parentElement,open=item.classList.contains('open');
 fl.querySelectorAll('.faq-item.open').forEach(function(x){x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=null;});
 if(!open){item.classList.add('open');var b=item.querySelector('.faq-a');b.style.maxHeight=b.scrollHeight+'px';}});
+
+/* ===== РАЗВОРОТ ОПЛАТЫ В ТАРИФАХ ===== */
+document.querySelectorAll('#pricing .p-toggle').forEach(function(btn){
+btn.addEventListener('click',function(){var card=btn.closest('.pcard'),pay=card.querySelector('.p-pay'),open=card.classList.contains('open');
+document.querySelectorAll('#pricing .pcard.open').forEach(function(x){if(x!==card){x.classList.remove('open');x.querySelector('.p-pay').style.maxHeight=null;}});
+if(!open){card.classList.add('open');pay.style.maxHeight=pay.scrollHeight+'px';}else{card.classList.remove('open');pay.style.maxHeight=null;}});});
 
 /* ===== МАСКА ТЕЛЕФОНА + ФОРМА → ПАНЕЛЬ NETLINE ===== */
 var phone=document.getElementById('fPhone');
