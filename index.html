@@ -182,6 +182,32 @@ nav.desktop a:hover{background:var(--ink);color:#fff}
 .pcard.hot .btn.solid:hover{background:#fff;color:var(--ink)}
 .price-note{margin-top:26px;font-size:14.5px;color:var(--ink2)}
 
+/* ---------- принципы ---------- */
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+.prin{padding:44px 40px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);transition:background .35s,color .35s;position:relative}
+.prin:hover{background:var(--ink);color:#fff}
+.prin:hover p{color:rgba(255,255,255,.75)}
+.prin:hover .pin{color:var(--acc)}
+.prin .pin{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink2);transition:color .35s}
+.prin h3{font-size:clamp(21px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;margin:18px 0 12px}
+.prin p{font-size:15.5px}
+.prin .glyph{position:absolute;top:34px;right:34px;font-family:var(--mono);font-size:34px;font-weight:600;color:var(--line2);transition:.35s}
+.prin:hover .glyph{color:var(--acc);transform:rotate(-8deg)}
+
+/* ---------- акция с таймером ---------- */
+.promo{background:var(--ink);color:#fff;padding:72px 0;border-top:1px solid var(--line)}
+.promo .wrap{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.promo .pk{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.promo h2{font-size:clamp(28px,4vw,50px);color:#fff;letter-spacing:-.02em}
+.promo h2 s{color:rgba(255,255,255,.4);text-decoration-thickness:2px}
+.promo p{color:rgba(255,255,255,.72);margin-top:14px;max-width:480px;font-size:16px}
+.promo .btn.solid{background:var(--acc);color:#fff;margin-top:26px}
+.promo .btn.solid:hover{background:#fff;color:var(--ink);box-shadow:0 14px 34px rgba(255,255,255,.15)}
+.timer{display:flex;gap:14px;align-items:flex-start;font-family:var(--mono)}
+.tcell b{display:block;font-size:clamp(44px,5vw,72px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.tcell small{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.tsep{font-size:clamp(30px,4vw,52px);color:var(--acc);padding-top:4px;font-weight:600}
+
 /* ---------- FAQ ---------- */
 .faq-list{border-top:1px solid var(--line2);max-width:860px}
 .faq-item{border-bottom:1px solid var(--line2)}
@@ -267,6 +293,8 @@ footer .logo{color:#fff;font-size:18px}
  .price-grid{grid-template-columns:1fr;max-width:560px}
  .c-grid,.brief-box{grid-template-columns:1fr;gap:44px}
  .orbit{display:none}
+ .principles{grid-template-columns:1fr}
+ .promo .wrap{grid-template-columns:1fr;gap:36px}
 }
 @media(max-width:720px){
  body{font-size:16px}
@@ -350,20 +378,31 @@ footer .logo{color:#fff;font-size:18px}
   </div>
 </div></section>
 
+<section id="principles" class="sec-pad"><div class="wrap">
+  <div class="snum reveal"><b>02</b> Принципы</div>
+  <div class="sec-head reveal"><h2>Почему один подрядчик, а не агентство</h2><p>Четыре правила, по которым я работаю. Они же — причина, почему клиенты возвращаются.</p></div>
+  <div class="principles">
+    <div class="prin reveal"><span class="pin">ПРИНЦИП 01</span><span class="glyph">#</span><h3>Цена не меняется по ходу дела</h3><p>Смета фиксируется в договоре до старта. «А ещё добавьте форум» — сначала обсуждаем, потом цена, потом работа. Никаких сюрпризов в счёте.</p></div>
+    <div class="prin reveal"><span class="pin">ПРИНЦИП 02</span><span class="glyph">=</span><h3>Один человек делает начало и конец</h3><p>Дизайнер, верстальщик и программист — не три разных компании со своими наценками, а я. Поэтому сроки короткие, а ответственность конкретная.</p></div>
+    <div class="prin reveal"><span class="pin">ПРИНЦИП 03</span><span class="glyph">%</span><h3>Заявки важнее лайков</h3><p>Красота — не самоцель. Сайт существует, чтобы посетитель позвонил или оставил заявку. Каждый экран проверяется на это действие.</p></div>
+    <div class="prin reveal"><span class="pin">ПРИНЦИП 04</span><span class="glyph">→</span><h3>Всё, что я сделал — ваше</h3><p>Доступы, исходники, домен, админка и видеоинструкция передаются вам. Вы не заложник подрядчика — в любой момент сайт можно вести самому.</p></div>
+  </div>
+</div></section>
+
 <section id="services" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>02</b> Услуги</div>
+  <div class="snum reveal"><b>03</b> Услуги</div>
   <div class="sec-head reveal"><h2>Что я делаю</h2><p>Цены — «от»: итоговая смета зависит от объёма. Точную стоимость называю после брифа, в течение 24 часов и без раздувания.</p></div>
   <div class="svc-list" id="servicesAcc"></div>
 </div></section>
 
 <section id="works" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>03</b> Портфолио</div>
+  <div class="snum reveal"><b>04</b> Портфолио</div>
   <div class="sec-head reveal"><h2>Свежие проекты</h2><p>Кликните на кейс — карточка с задачей, решением и результатом.</p></div>
   <div class="works-grid" id="pfGrid"></div>
 </div></section>
 
 <section id="demos" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>04</b> Демо-сайты</div>
+  <div class="snum reveal"><b>05</b> Демо-сайты</div>
   <div class="sec-head reveal"><h2>Потрогайте, каким будет ваш сайт</h2><p>Это не картинки — это отдельные живые страницы. Откройте любую и посмотрите с телефона.</p></div>
   <div class="demo-list">
     <a class="demo-line reveal" href="/demos/atelier-coffee.html"><span class="n">01</span><h3>Atelier Coffee</h3><span class="t">Визитка кофейни · фото, меню, бронь</span><span class="go">Открыть →</span></a>
@@ -377,7 +416,7 @@ footer .logo{color:#fff;font-size:18px}
 </div></section>
 
 <section id="pricing" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>05</b> Цены</div>
+  <div class="snum reveal"><b>06</b> Цены</div>
   <div class="sec-head reveal"><h2>Прозрачные тарифы</h2><p>Фиксированная цена в договоре до начала работ. Скрытых доплат в процессе нет: объём меняется — обсуждаем заранее.</p></div>
   <div class="price-grid">
     <div class="pcard reveal"><div class="p-name">Лендинг</div><div class="p-for">Одна страница под рекламу или услугу</div><div class="p-price">от 25 000 ₽ <small>/ проект</small></div><ul class="p-feat"><li>Уникальный дизайн</li><li>Адаптив под все экраны</li><li>Форма заявок в панель и Telegram</li><li>Базовая SEO-настройка</li><li>Срок: от 5 дней</li></ul><a href="#contact" class="btn ghost">Обсудить</a></div>
@@ -387,14 +426,29 @@ footer .logo{color:#fff;font-size:18px}
   <p class="price-note">Дополнительно: поддержка и доработки — от 3 000 ₽/мес · настройка рекламы — от 10 000 ₽/мес. До 31.12 визитка «под ключ» — 9 900 ₽ вместо 14 900.</p>
 </div></section>
 
+<section class="promo"><div class="wrap">
+  <div class="reveal">
+    <div class="pk">Зимняя акция · до 31 декабря</div>
+    <h2>Визитка «под ключ» — 9 900 ₽ <s>14 900 ₽</s></h2>
+    <p>Одностраничный сайт с дизайном, адаптивом и приёмом заявок. Запускаю в течение 5 дней с момента предоплаты. После 31 декабря — снова от 14 900 ₽.</p>
+    <a href="#contact" class="btn solid">Забрать тариф →</a>
+  </div>
+  <div class="timer reveal" aria-label="До конца акции">
+    <div class="tcell"><b id="tDays">--</b><small>дней</small></div><span class="tsep">:</span>
+    <div class="tcell"><b id="tHours">--</b><small>часов</small></div><span class="tsep">:</span>
+    <div class="tcell"><b id="tMins">--</b><small>минут</small></div><span class="tsep">:</span>
+    <div class="tcell"><b id="tSecs">--</b><small>секунд</small></div>
+  </div>
+</div></section>
+
 <section id="faq" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>06</b> Вопросы</div>
+  <div class="snum reveal"><b>07</b> Вопросы</div>
   <div class="sec-head reveal"><h2>Частые вопросы</h2></div>
   <div class="faq-list" id="faqList"></div>
 </div></section>
 
 <section id="brief" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>07</b> NETLINE / SMART BRIEF</div>
+  <div class="snum reveal"><b>08</b> NETLINE / SMART BRIEF</div>
   <div class="sec-head reveal"><h2>Опишите идею — получите ТЗ</h2><p>Пишите как удобно. Помощник уберёт лишнее и соберёт понятное описание задачи для разработчика. Всё считается прямо в браузере.</p></div>
   <div class="brief-box reveal">
     <div>
@@ -414,7 +468,7 @@ footer .logo{color:#fff;font-size:18px}
 </div></section>
 
 <section id="contact" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>08</b> Контакты</div>
+  <div class="snum reveal"><b>09</b> Контакты</div>
   <div class="c-grid">
     <div class="reveal">
       <h2>Обсудим ваш проект?</h2>
@@ -531,6 +585,16 @@ var r='+7';if(d.length>1)r+=' ('+d.slice(1,4);if(d.length>=5)r+=') '+d.slice(4,7
 phone.value=r;});
 document.getElementById('leadForm').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('fName').value.trim(),p=document.getElementById('fPhone').value.trim(),t=document.getElementById('fMsg').value.trim(),b=document.getElementById('formMsg');if(!n||p.replace(/\D/g,'').length!==11){b.className='bad';b.style.color='#ff5470';b.textContent='Укажите имя и телефон полностью.';return;}var btn=document.getElementById('submitBtn'),leadId='r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),tries=0;btn.disabled=true;b.style.color='';var send=function(){fetch('https://netline-api.netline26.workers.dev/api/leads',{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:JSON.stringify({name:n,phone:p,message:t,_request_id:leadId})}).then(function(r){return r.json();}).then(function(j){btn.disabled=false;if(j&&j.ok){b.className='ok';b.style.color='#8ee27a';b.textContent='Спасибо! Заявка отправлена. Отвечу в течение рабочего дня.';document.getElementById('leadForm').reset();leadId='r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}else{b.className='bad';b.style.color='#ff5470';b.textContent=(j&&j.message)||'Не удалось отправить заявку. Попробуйте позже или позвоните нам.';}}).catch(function(){if(tries<1){tries++;b.style.color='';b.textContent='Соединение неустойчивое, повторяю отправку…';setTimeout(send,1800);return;}btn.disabled=false;b.className='bad';b.style.color='#ff5470';b.textContent='Не удалось отправить. Проверьте интернет и повторите, либо напишите нам напрямую в VK или по телефону.';});};send();
 });
+
+/* ===== ТАЙМЕР АКЦИИ ===== */
+(function(){var el={d:document.getElementById('tDays'),h:document.getElementById('tHours'),m:document.getElementById('tMins'),s:document.getElementById('tSecs')};
+if(!el.d)return;
+var end=new Date('2026-12-31T23:59:59+03:00').getTime();
+function two(n){return (n<10?'0':'')+n;}
+function tick(){var diff=Math.max(0,end-Date.now());
+var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+el.d.textContent=d;el.h.textContent=two(h);el.m.textContent=two(m);el.s.textContent=two(s);}
+tick();setInterval(tick,1000);})();
 
 /* ===== SMART BRIEF ===== */
 (function(){
