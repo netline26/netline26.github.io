@@ -49,9 +49,9 @@ p{color:var(--ink2)}
 .sec-head{max-width:680px;margin-bottom:56px}
 .sec-head p{font-size:18px;margin-top:16px;max-width:560px}
 
-/* reveal */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.65,.3,1),transform .8s cubic-bezier(.2,.65,.3,1)}
-.reveal.vis{opacity:1;transform:none}
+/* reveal — скрывается только когда анимации реально работают (класс ao на <html>) */
+html.ao .reveal{transition:opacity .8s cubic-bezier(.2,.65,.3,1),transform .8s cubic-bezier(.2,.65,.3,1)}
+html.ao .reveal:not(.vis){opacity:0;transform:translateY(30px)}
 
 /* ---------- header ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,248,244,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -377,15 +377,15 @@ footer .logo{color:#fff;font-size:18px}
       </div>
     </div>
     <div class="hero-stats">
-      <div class="hstat"><b data-count="5" data-suffix="">0</b><small>дней — средний срок лендинга</small></div>
-      <div class="hstat"><b data-count="6" data-suffix="">0</b><small>живых демо — потрогать прямо тут</small></div>
-      <div class="hstat"><b data-count="24" data-suffix="/7">0</b><small>связь и поддержка после запуска</small></div>
-      <div class="hstat"><b data-count="9900" data-suffix=" ₽">0</b><small>старт «под ключ» по акции до 31.12</small></div>
+      <div class="hstat"><b data-count="5">5</b><small>дней — средний срок лендинга</small></div>
+      <div class="hstat"><b data-count="6">6</b><small>живых демо — потрогать прямо тут</small></div>
+      <div class="hstat"><b data-count="24" data-suffix="/7">24<i>/7</i></b><small>связь и поддержка после запуска</small></div>
+      <div class="hstat"><b data-count="9900" data-suffix=" ₽">9 900<i> ₽</i></b><small>старт «под ключ» по акции до 31.12</small></div>
     </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track" id="mqTrack"></div></div>
+<div class="marquee" aria-hidden="true"><div class="track" id="mqTrack"><span>Лендинги</span><span>Интернет-магазины</span><span>Корпоративные сайты</span><span>SEO-фундамент</span><span>Заявки в панель и Telegram</span><span>Срок от 5 дней</span><span>Уникальный дизайн</span><span>Поддержка после запуска</span></div></div>
 
 <section id="steps" class="sec-pad"><div class="wrap">
   <div class="snum reveal"><b>01</b> Процесс</div>
@@ -539,10 +539,8 @@ footer .logo{color:#fff;font-size:18px}
 <div class="modal-overlay" id="modalOverlay"><div class="modal"><button class="m-close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
 
 <script>
-/* ===== MARQUEE ===== */
-(function(){var words=['Лендинги','Интернет-магазины','Корпоративные сайты','SEO-фундамент','Заявки в панель и Telegram','Срок от 5 дней','Уникальный дизайн','Поддержка после запуска'];
-var html='';for(var i=0;i<2;i++)words.forEach(function(w){html+='<span>'+w+'</span>';});
-document.getElementById('mqTrack').innerHTML=html;})();
+/* ===== MARQUEE: дублируем для бесшовного цикла ===== */
+(function(){var t=document.getElementById('mqTrack');if(t&&!t.dataset.done){t.innerHTML=t.innerHTML+t.innerHTML;t.dataset.done='1';}})();
 
 /* ===== HEADER / MENU ===== */
 var burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
@@ -552,17 +550,17 @@ mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function
 /* ===== PROGRESS ===== */
 addEventListener('scroll',function(){var max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%';},{passive:true});
 
-/* ===== REVEAL + КАСКАД ===== */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-var stGroups=['#servicesAcc','#pfGrid','#faqList','.steps','.demo-list','.price-grid'];
-stGroups.forEach(function(sel){var c=document.querySelector(sel);if(!c)return;Array.prototype.forEach.call(c.querySelectorAll('.reveal'),function(el,i){el.style.transitionDelay=Math.min(i*80,560)+'ms';el.addEventListener('transitionend',function(){el.style.transitionDelay='';},{once:true});});});
+/* ===== ДИНАМИКА: контент создаётся до любых анимаций — сбой анимаций контент не прячет ===== */
+var io=null;
+try{io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.1});}catch(e){io=null;}
+function watch(el){if(io){io.observe(el);}else{el.classList.add('vis');}}
 
-/* ===== COUNT-UP ===== */
-var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
+/* ===== COUNT-UP (без IO — цифры остаются статичными) ===== */
+var cio=null;
+try{cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
 var el=e.target,to=+el.dataset.count,suf=el.dataset.suffix||'',st=null;
-(function tick(ts){if(!st)st=ts;var k=Math.min((ts-st)/1400,1);el.innerHTML=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ru-RU')+(suf?'<i>'+suf+'</i>':'');if(k<1)requestAnimationFrame(tick);})(performance.now());});},{threshold:.5});
-document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+(function tick(ts){if(!st)st=ts;var k=Math.min((ts-st)/1400,1);el.innerHTML=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ru-RU')+(suf?'<i>'+suf+'</i>':'');if(k<1)requestAnimationFrame(tick);})(performance.now());});},{threshold:.5});}catch(e){cio=null;}
+document.querySelectorAll('[data-count]').forEach(function(el){if(cio)cio.observe(el);});
 
 /* ===== УСЛУГИ (строки с раскрытием) ===== */
 var services=[
@@ -573,7 +571,7 @@ var services=[
 var sl=document.getElementById('servicesAcc');
 services.forEach(function(s,i){var d=document.createElement('div');d.className='svc reveal';d.tabIndex=0;
 d.innerHTML='<span class="n">0'+(i+1)+'</span><div><h3>'+s.name+'</h3><p>'+s.body+'</p></div><span class="price">'+s.price+'</span><span class="arr">→</span><div class="svc-body"><div class="svc-inner">'+s.items.map(function(x){return '<li>'+x+'</li>';}).join('')+'</div></div>';
-sl.appendChild(d);io.observe(d);
+sl.appendChild(d);watch(d);
 function toggle(){var open=d.classList.contains('open');sl.querySelectorAll('.svc.open').forEach(function(x){x.classList.remove('open');x.querySelector('.svc-body').style.maxHeight=null;});if(!open){d.classList.add('open');var b=d.querySelector('.svc-body');b.style.maxHeight=b.scrollHeight+40+'px';}}
 d.addEventListener('click',function(e){if(e.target.closest('.svc-body'))return;toggle();});
 d.addEventListener('keydown',function(e){if(e.key==='Enter')toggle();});});
@@ -589,7 +587,7 @@ var works=[
 var pg=document.getElementById('pfGrid');
 works.forEach(function(w){var b=document.createElement('button');b.className='work reveal';b.type='button';
 b.innerHTML='<span class="cat">'+w.cat+'</span><h3>'+w.title+'</h3><span class="res"><b>Результат:</b> '+w.res+'</span>';
-b.addEventListener('click',function(){openModal(w);});pg.appendChild(b);io.observe(b);});
+b.addEventListener('click',function(){openModal(w);});pg.appendChild(b);watch(b);});
 var mo=document.getElementById('modalOverlay');
 function openModal(w){document.getElementById('modalBody').innerHTML='<span class="m-cat">'+w.cat+'</span><h3>'+w.title+'</h3><p><b>Задача.</b> '+w.task+'</p><p><b>Решение.</b> '+w.sol+'</p><p><b>Результат.</b> '+w.res+'</p><a href="#contact" class="btn solid" onclick="document.getElementById(\'modalOverlay\').classList.remove(\'open\')">Хочу так же →</a>';
 mo.classList.add('open');document.body.style.overflow='hidden';}
@@ -608,7 +606,7 @@ var faqs=[
 {q:'Работаете по договору и с самозанятыми?',a:'Да, работаю официально как самозанятый: договор, чек. Оплата поэтапная: 30% предоплата (с неё старт работ и покупка домена — он ваш с первого дня), 70% — после приёмки готового сайта. Для юридических лиц — полный комплект закрывающих документов.'}];
 var fl=document.getElementById('faqList');
 faqs.forEach(function(f){var d=document.createElement('div');d.className='faq-item reveal';
-d.innerHTML='<button class="faq-q" type="button">'+f.q+'<span class="pl">+</span></button><div class="faq-a"><p>'+f.a+'</p></div>';fl.appendChild(d);io.observe(d);});
+d.innerHTML='<button class="faq-q" type="button">'+f.q+'<span class="pl">+</span></button><div class="faq-a"><p>'+f.a+'</p></div>';fl.appendChild(d);watch(d);});
 fl.addEventListener('click',function(e){var q=e.target.closest('.faq-q');if(!q)return;var item=q.parentElement,open=item.classList.contains('open');
 fl.querySelectorAll('.faq-item.open').forEach(function(x){x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=null;});
 if(!open){item.classList.add('open');var b=item.querySelector('.faq-a');b.style.maxHeight=b.scrollHeight+'px';}});
@@ -681,6 +679,17 @@ function makeBrief(input){
 go.addEventListener('click',()=>{const v=raw.value.trim();if(v.length<8){status.textContent='добавьте описание';raw.focus();return;}finalText=makeBrief(v);result.textContent=finalText;result.style.whiteSpace='pre-wrap';status.textContent='ТЗ сформировано';copy.disabled=false;toForm.disabled=false;});
 copy.addEventListener('click',async()=>{if(!finalText)return;try{await navigator.clipboard.writeText(finalText);copy.textContent='Скопировано ✓';setTimeout(()=>copy.textContent='Копировать текст',1800);}catch(e){status.textContent='скопируйте вручную';}});
 toForm.addEventListener('click',()=>{const field=document.getElementById('fMsg');if(field){field.value=finalText;document.getElementById('contact').scrollIntoView({behavior:'smooth'});field.focus({preventScroll:true});}});
+})();
+
+/* ===== АНИМАЦИИ: включаются последними; любой сбой — контент остаётся видимым ===== */
+(function(){var root=document.documentElement;
+if(!io){return;}
+try{
+root.classList.add('ao');
+document.querySelectorAll('.reveal').forEach(function(el){if(io)io.observe(el);});
+var stGroups=['#servicesAcc','#pfGrid','#faqList','.steps','.demo-list','.price-grid'];
+stGroups.forEach(function(sel){var c=document.querySelector(sel);if(!c)return;Array.prototype.forEach.call(c.querySelectorAll('.reveal'),function(el,i){el.style.transitionDelay=Math.min(i*80,560)+'ms';el.addEventListener('transitionend',function(){el.style.transitionDelay='';},{once:true});});});
+}catch(e){try{root.classList.remove('ao');}catch(e2){}}
 })();
 </script>
 
