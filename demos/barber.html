@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BARBER_007 — барбершоп в Ставрополе · Серова 441Б</title>
-<meta name="description" content="Барбершоп BARBER_007 в Ставрополе: стрижки, моделирование бороды, детская стрижка. Рейтинг 5.0 на Яндекс Картах. Запись онлайн, ежедневно 11:00–21:00. Серова, 441Б.">
+<title>Барбершоп — демо-концепт NETLINE · Ставрополь</title>
+<meta name="description" content="Демонстрационный барбершоп: стрижки, моделирование бороды, детская стрижка. Запись онлайн, ежедневно 11:00–21:00. Демо-концепт NETLINE.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -138,7 +138,7 @@ html.ao .reveal:not(.vis){opacity:0;transform:translateY(26px)}
 
 <header>
   <div class="wrap hbar">
-    <a class="logo" href="#top">BARBER<b>_007</b></a>
+    <a class="logo" href="#top">BARBER<b>·</b></a>
     <nav>
       <a href="#services">Услуги</a>
       <a href="#price">Цены</a>
@@ -153,18 +153,18 @@ html.ao .reveal:not(.vis){opacity:0;transform:translateY(26px)}
   <img class="bg" src="img/barber/hero.jpg" alt="Зал барбершопа">
   <div class="shade"></div>
   <div class="wrap inner">
-    <span class="kicker"><span class="dot"></span> Рейтинг 5.0 · 138 отзывов на Яндекс Картах</span>
+    <span class="kicker"><span class="dot"></span> Ставрополь · ежедневно 11:00–21:00</span>
     <h1 class="bebas">Стрижка как<br><span>ритуал</span>, не как услуга</h1>
-    <p class="lead">Барбершоп BARBER_007: точные фейды, бороды под расчёт, кресло, зеркало и разговор по делу. Запись онлайн — без звонков и очередей.</p>
+    <p class="lead">Барбершоп: точные фейды, бороды под расчёт, кресло, зеркало и разговор по делу. Запись онлайн — без звонков и очередей.</p>
     <div class="row">
       <a class="btn gold" href="#book">Записаться онлайн</a>
       <a class="btn ghost" href="#price">Смотреть цены</a>
     </div>
     <div class="stats">
-      <div><b>5.0<i>★</i></b>рейтинг Яндекс Карт</div>
-      <div><b>138</b>отзывов клиентов</div>
-      <div><b>11–21</b>ежедневно, без выходных</div>
       <div><b>−10%</b>на первое посещение</div>
+      <div><b>1 мин</b>запись через форму</div>
+      <div><b>11–21</b>ежедневно, без выходных</div>
+      <div><b>PS5</b>в зоне ожидания</div>
     </div>
   </div>
 </section>
@@ -278,8 +278,7 @@ html.ao .reveal:not(.vis){opacity:0;transform:translateY(26px)}
       <div class="hrs">
         <div><span>Понедельник — пятница</span><b>11:00 — 21:00</b></div>
         <div><span>Суббота — воскресенье</span><b>11:00 — 21:00</b></div>
-        <div><span>Адрес</span><b>Серова, 441Б (1 этаж)</b></div>
-        <div><span>Телефон</span><b>+7 962 400-30-07</b></div>
+        <div><span>Адрес</span><b>Ставрополь</b></div>
       </div>
     </div>
     <form class="form reveal" id="leadForm" style="position:relative" novalidate>
@@ -306,7 +305,7 @@ html.ao .reveal:not(.vis){opacity:0;transform:translateY(26px)}
 
 <footer>
   <div class="wrap">
-    <span>© BARBER_007 · Серова, 441Б · ежедневно 11:00–21:00</span>
+    <span>© BARBER · Ставрополь · ежедневно 11:00–21:00</span>
     <span>Демо-концепт NETLINE · netline26.github.io</span>
   </div>
 </footer>
@@ -324,7 +323,7 @@ if(honey){return;}
 var n=document.getElementById('fName').value.trim(),p=document.getElementById('fPhone').value.trim(),sv=document.getElementById('fService').value,m=document.getElementById('msg');
 if(!n||p.replace(/\D/g,'').length!==11){m.className='bad';m.textContent='Укажите имя и телефон полностью.';return;}
 var btn=document.getElementById('submitBtn');btn.disabled=true;m.className='';m.textContent='Отправляем…';
-fetch('https://netline-api.netline26.workers.dev/api/leads',{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:JSON.stringify({name:'[DEMO BARBER] '+n,phone:p,message:'Услуга: '+(sv||'не выбрана')+' (демо-страница BARBER_007)',_request_id:'demo-barber-'+Date.now().toString(36)})}).then(function(r){return r.json();}).then(function(j){btn.disabled=false;if(j&&j.ok){m.className='ok';m.textContent='Принято! Перезвоним в течение рабочего дня.';document.getElementById('leadForm').reset();}else{m.textContent=(j&&j.message)||'Не получилось отправить. Позвоните нам.';}}).catch(function(){btn.disabled=false;m.textContent='Нет соединения. Позвоните: +7 962 400-30-07.';});
+fetch('https://netline-api.netline26.workers.dev/api/leads',{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:JSON.stringify({name:'[DEMO BARBER] '+n,phone:p,message:'Услуга: '+(sv||'не выбрана')+' (демо-страница Барбершоп)',_request_id:'demo-barber-'+Date.now().toString(36)})}).then(function(r){return r.json();}).then(function(j){btn.disabled=false;if(j&&j.ok){m.className='ok';m.textContent='Принято! Перезвоним в течение рабочего дня.';document.getElementById('leadForm').reset();}else{m.textContent=(j&&j.message)||'Не получилось отправить. Позвоните нам.';}}).catch(function(){btn.disabled=false;m.textContent='Нет соединения. Попробуйте позже или напишите нам.';});
 });
 </script>
 </body>
