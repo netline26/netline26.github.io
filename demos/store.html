@@ -458,5 +458,29 @@ renderChips();render();saveCart();
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115249001" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<!-- NETLINE goals -->
+<script type="text/javascript">
+(function(){
+  if(window.__nlGoals) return; window.__nlGoals = 1;
+  try{
+    if(window.fetch){
+      var orig = window.fetch;
+      window.fetch = function(url){
+        try{
+          if(typeof url === "string" && url.indexOf("/api/leads") !== -1 && window.ym){
+            ym(115249001, "reachGoal", "lead");
+          }
+        }catch(e){}
+        return orig.apply(this, arguments);
+      };
+    }
+    document.addEventListener("click", function(e){
+      var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+      if(a && window.ym){ ym(115249001, "reachGoal", "call"); }
+    }, true);
+  }catch(e){}
+})();
+</script>
+<!-- /NETLINE goals -->
 </body>
 </html>
