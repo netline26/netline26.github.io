@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLICE — доставка пиццы и суши в Ставрополе · 40 минут</title>
+<meta name="description" content="Демонстрационная служба доставки: горячая пицца и суши за 40 минут. Меню, корзина, зоны доставки. Демо-концепт NETLINE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#14100b;--panel:#1d1712;--panel2:#241c15;--line:#3a2d22;--text:#f6ede2;--muted:#b9a893;--acc:#ff6b1a;--acc2:#ffd23f;--ok:#7dd87d;--err:#ff5c5c}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.u{font-family:'Unbounded',sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.sec-pad{padding:88px 0}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(20,16,11,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hwrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px;letter-spacing:.02em}
+.logo b{color:var(--acc)}
+nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.hcta{background:var(--acc);color:#1a0f05;padding:10px 18px;border-radius:8px;font-weight:800;font-size:14px;transition:transform .15s}
+.hcta:hover{transform:translateY(-2px)}
+#burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+#burger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;transition:.2s}
+.mnav{display:none}
+.mnav.open{display:flex;flex-direction:column;gap:4px;padding:10px 24px 20px;border-top:1px solid var(--line);background:var(--bg)}
+.mnav a{padding:10px 0;font-weight:600;border-bottom:1px solid var(--line)}
+@media(max-width:860px){nav.desktop{display:none}#burger{display:block}}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;padding-top:64px}
+.hero::before{content:"";position:absolute;inset:0;background:url('img/delivery/hero.jpg') center/cover no-repeat;filter:brightness(.5) saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,11,.94) 0%,rgba(20,16,11,.72) 45%,rgba(20,16,11,.25) 100%)}
+.hwrap-hero{position:relative;z-index:2;max-width:640px}
+.kicker{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.hero h1{font-size:clamp(34px,5.6vw,64px);margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--muted);font-size:17.5px;max-width:520px;margin-bottom:34px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 28px;border-radius:10px;font-weight:800;font-size:15px;transition:transform .15s,background .2s;cursor:pointer;border:none}
+.btn.primary{background:var(--acc);color:#1a0f05}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--text)}
+.hero-stats{position:relative;z-index:2;margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hstat b{display:block;font-family:'Unbounded',sans-serif;font-size:26px;font-weight:700}
+.hstat b i{font-style:normal;font-size:18px;color:var(--acc)}
+.hstat small{color:var(--muted);font-size:12.5px}
+@media(max-width:820px){.hero-stats{grid-template-columns:1fr 1fr}}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;background:var(--panel)}
+.marquee .track{display:flex;gap:52px;white-space:nowrap;animation:mq 22s linear infinite}
+.marquee span{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:500;color:var(--muted)}
+.marquee span::after{content:"·";margin-left:52px;color:var(--acc)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* section head */
+.snum{font-family:'Unbounded',sans-serif;font-size:12px;letter-spacing:.2em;color:var(--acc);margin-bottom:16px;text-transform:uppercase}
+.snum b{opacity:.6;margin-right:8px}
+.sec-head{margin-bottom:44px}
+.sec-head h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:14px}
+.sec-head p{color:var(--muted);max-width:560px}
+
+/* menu */
+.menu-cat{margin-bottom:36px}
+.menu-cat h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin-bottom:14px}
+.mrow{display:grid;grid-template-columns:44px 1fr auto auto;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:10px;transition:border-color .2s,background .2s}
+.mrow:hover{border-color:var(--acc);background:var(--panel2)}
+.mrow .n{font-family:'Unbounded',sans-serif;font-size:12px;color:var(--muted)}
+.mrow h4{font-size:16.5px;font-weight:800;margin-bottom:3px}
+.mrow .d{color:var(--muted);font-size:13.5px}
+.mrow .p{font-family:'Unbounded',sans-serif;font-size:15px;white-space:nowrap}
+.add{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--acc);font-size:20px;cursor:pointer;transition:.2s}
+.add:hover{background:var(--acc);color:#1a0f05;border-color:var(--acc)}
+@media(max-width:640px){.mrow{grid-template-columns:30px 1fr auto auto;gap:10px;padding:14px 12px}.mrow .d{font-size:12.5px}}
+
+/* feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split .ph{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.split h2{font-size:clamp(24px,3vw,36px);margin-bottom:16px}
+.split p{color:var(--muted);margin-bottom:14px}
+.flist{margin-top:20px}
+.flist div{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.flist b{color:var(--acc);min-width:22px}
+@media(max-width:820px){.split{grid-template-columns:1fr;gap:32px}}
+
+/* zones */
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.zone{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--panel);transition:border-color .2s}
+.zone:hover{border-color:var(--acc)}
+.zone b{display:block;font-family:'Unbounded',sans-serif;font-size:15px;margin-bottom:8px}
+.zone .t{color:var(--acc);font-family:'Unbounded',sans-serif;font-size:26px;margin-bottom:8px}
+.zone p{color:var(--muted);font-size:13.5px}
+.znote{margin-top:20px;color:var(--muted);font-size:13.5px;display:flex;gap:12px;align-items:center}
+.znote svg{width:22px;height:22px;color:var(--acc);flex-shrink:0}
+@media(max-width:820px){.zones{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gal .g{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.gal .g.wide{grid-column:1/-1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal .g:hover img{transform:scale(1.03)}
+@media(max-width:820px){.gal{grid-template-columns:1fr}}
+
+/* cart bar */
+.cartbar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--panel2);border-top:1px solid var(--line);padding:12px 0;transform:translateY(110%);transition:transform .3s}
+.cartbar.show{transform:translateY(0)}
+.cartbar .wrap{display:flex;align-items:center;gap:16px}
+.cartbar .sum{font-family:'Unbounded',sans-serif;font-size:15px}
+.cartbar .sum small{color:var(--muted);font-size:12px;display:block;font-family:'Manrope',sans-serif;font-weight:600}
+.cartbar button{margin-left:auto}
+@media(max-width:640px){.cartbar .btn{padding:12px 18px;font-size:13.5px}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,7,4,.7);backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:28px}
+.mbox h3{margin-bottom:6px}
+.mbox .sub{color:var(--muted);font-size:13.5px;margin-bottom:20px}
+.m-close{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+.clist{margin-bottom:18px}
+.clist .row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.clist .q{display:flex;gap:8px;align-items:center}
+.clist .q button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;font-size:14px}
+.clist .q span{min-width:20px;text-align:center}
+.promo{display:flex;gap:8px;margin-bottom:16px}
+.promo input{flex:1}
+.ftot{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;color:var(--muted)}
+.ftot.all{font-family:'Unbounded',sans-serif;color:var(--text);font-size:16px;border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:13px 14px;font-family:'Manrope',sans-serif;font-size:14.5px;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:14px 0 6px;letter-spacing:.04em;text-transform:uppercase}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid label{margin-top:0}
+.hp{position:absolute;left:-9999px}
+.fmsg{margin-top:14px;font-size:14px;min-height:20px}
+.fmsg.ok{color:var(--ok)}.fmsg.err{color:var(--err)}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:13.5px}
+.frow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.frow a:hover{color:var(--text)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+html.ao .reveal{opacity:0}
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap hwrap">
+    <a class="logo" href="#top">SLICE<b>.</b></a>
+    <nav class="desktop">
+      <a href="#menu">Меню</a><a href="#hot">Доставка</a><a href="#zones">Зоны</a><a href="#order">Заказ</a>
+    </nav>
+    <a class="hcta" href="#order" onclick="openCart()">Корзина <span id="hcount" style="display:none">(0)</span></a>
+    <button id="burger" aria-label="Меню" onclick="document.querySelector('.mnav').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mnav">
+    <a href="#menu" onclick="closeMob()">Меню</a>
+    <a href="#hot" onclick="closeMob()">Доставка</a>
+    <a href="#zones" onclick="closeMob()">Зоны</a>
+    <a href="#order" onclick="closeMob();openCart()">Заказ</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hwrap-hero">
+      <span class="kicker"><span class="dot"></span> Доставка еды · Ставрополь · 10:00–23:00</span>
+      <h1>Горячая пицца <em>за 40 минут</em></h1>
+      <p class="lead">Пицца из дровяной печи и суши-сеты — с термосумками и зоной доставки по всему городу. Бесплатно при заказе от 900 ₽.</p>
+      <div class="cta-row">
+        <a href="#menu" class="btn primary">Смотреть меню</a>
+        <a href="#zones" class="btn ghost">Зоны доставки</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b data-count="40">40<i> мин</i></b>средняя доставка</div>
+        <div class="hstat"><b data-count="0">0<i> ₽</i></b>доставка от 900 ₽</div>
+        <div class="hstat"><b data-count="4" data-suffix=",8">4<i>,8</i></b>рейтинг на Картах</div>
+        <div class="hstat"><b data-count="10">10<i>:00</i></b>открыто до 23:00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mqTrack"><span>Пицца из дровяной печи</span><span>Суши-сеты</span><span>Доставка 40 минут</span><span>Бесплатно от 900 ₽</span><span>Горячие термосумки</span><span>Онлайн-заказ без звонка</span><span>Пицца из дровяной печи</span><span>Суши-сеты</span><span>Доставка 40 минут</span><span>Бесплатно от 900 ₽</span><span>Горячие термосумки</span><span>Онлайн-заказ без звонка</span></div></div>
+
+<section id="menu" class="sec-pad"><div class="wrap">
+  <div class="snum reveal"><b>01</b> Меню</div>
+  <div class="sec-head reveal"><h2>Собери свой заказ</h2><p>Цены честные и финальные. Кликни «+» — заказ соберётся в корзине, оформляется без звонка.</p></div>
+
+  <div class="menu-cat reveal">
+    <h3>Пицца из дровяной печи · 33 см</h3>
+    <div class="mrow"><span class="n">01</span><div><h4>Маргарита</h4><span class="d">Томатный соус, моцарелла, базилик</span></div><span class="p">450 ₽</span><button class="add" onclick="add('Маргарита',450)">+</button></div>
+    <div class="mrow"><span class="n">02</span><div><h4>Пепперони</h4><span class="d">Томатный соус, моцарелла, пепперони</span></div><span class="p">550 ₽</span><button class="add" onclick="add('Пепперони',550)">+</button></div>
+    <div class="mrow"><span class="n">03</span><div><h4>Четыре сыра</h4><span class="d">Моцарелла, дорблю, пармезан, чеддер</span></div><span class="p">650 ₽</span><button class="add" onclick="add('Четыре сыра',650)">+</button></div>
+    <div class="mrow"><span class="n">04</span><div><h4>BBQ</h4><span class="d">Соус BBQ, курица, красный лук, моцарелла</span></div><span class="p">690 ₽</span><button class="add" onclick="add('BBQ',690)">+</button></div>
+    <div class="mrow"><span class="n">05</span><div><h4>Дьябло</h4><span class="d">Острая салями, перцы халапеньо, моцарелла</span></div><span class="p">740 ₽</span><button class="add" onclick="add('Дьябло',740)">+</button></div>
+    <div class="mrow"><span class="n">06</span><div><h4>Гавайская</h4><span class="d">Курица, ананас, моцарелла</span></div><span class="p">620 ₽</span><button class="add" onclick="add('Гавайская',620)">+</button></div>
+  </div>
+
+  <div class="menu-cat reveal">
+    <h3>Суши-сеты</h3>
+    <div class="mrow"><span class="n">07</span><div><h4>Сет «Калифорния»</h4><span class="d">24 шт · роллы с крабом и авокадо</span></div><span class="p">890 ₽</span><button class="add" onclick="add('Сет «Калифорния»',890)">+</button></div>
+    <div class="mrow"><span class="n">08</span><div><h4>Сет «Филадельфия»</h4><span class="d">24 шт · классика с лососем</span></div><span class="p">990 ₽</span><button class="add" onclick="add('Сет «Филадельфия»',990)">+</button></div>
+    <div class="mrow"><span class="n">09</span><div><h4>Сет «Камикадзе»</h4><span class="d">32 шт · острые роллы и запечённые</span></div><span class="p">1 190 ₽</span><button class="add" onclick="add('Сет «Камикадзе»',1190)">+</button></div>
+    <div class="mrow"><span class="n">10</span><div><h4>Сет «Большая семья»</h4><span class="d">48 шт · на компанию</span></div><span class="p">1 490 ₽</span><button class="add" onclick="add('Сет «Большая семья»',1490)">+</button></div>
+  </div>
+
+  <div class="menu-cat reveal">
+    <h3>Напитки</h3>
+    <div class="mrow"><span class="n">11</span><div><h4>Кола /	sprite / фанта</h4><span class="d">0,5 л</span></div><span class="p">90 ₽</span><button class="add" onclick="add('Напиток 0,5',90)">+</button></div>
+    <div class="mrow"><span class="n">12</span><div><h4>Домашний лимонад</h4><span class="d">Манго или лайм-мята, 0,5 л</span></div><span class="p">150 ₽</span><button class="add" onclick="add('Домашний лимонад',150)">+</button></div>
+  </div>
+</div></section>
+
+<section id="hot" class="sec-pad" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="split">
+    <div class="ph reveal"><img src="img/delivery/box.jpg" alt="Пицца в коробке доставки" loading="lazy"></div>
+    <div>
+      <div class="snum reveal"><b>02</b> Доставка</div>
+      <div class="sec-head reveal" style="margin-bottom:20px"><h2>Приезжает горячей — или не приносит</h2></div>
+      <p class="reveal">Заказ собирается в корзине за две минуты. Кладём в термосумки, едем напрямую — без «складов» и ожидания в очереди заказов.</p>
+      <div class="flist reveal">
+        <div><b>40</b><span>минут — средняя доставка по центру, от печи до двери</span></div>
+        <div><b>0 ₽</b><span>доставка при заказе от 900 ₽, ниже — 149 ₽</span></div>
+        <div><b>24/7</b><span>заявка через сайт принимается круглосуточно, доставка 10:00–23:00</span></div>
+        <div><b>10%</b><span>скидка на первый заказ по промокоду NETLINE10</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="zones" class="sec-pad"><div class="wrap">
+  <div class="snum reveal"><b>03</b> Зоны</div>
+  <div class="sec-head reveal"><h2>Где доставляем</h2><p>Минимальный заказ — 400 ₽. Если адрес на границе зоны — уточним по телефону, не отменяем заказ.</p></div>
+  <div class="zones">
+    <div class="zone reveal"><span class="t">30 мин</span><b>Центр</b><p>Октябрьская, Ленина, Мира, Советская, Селезнёва — до Комсомольской.</p></div>
+    <div class="zone reveal"><span class="t">45 мин</span><b>Северный и Доваторцев</b><p>50 лет ВЛКСМ, Доваторцев, Пирогова, Жукова, Тухачевского.</p></div>
+    <div class="zone reveal"><span class="t">60 мин</span><b>Пригород</b><p>Михайловск, Таллинская, Спартака, Кожевников, АпNullableар 45 Параллель.</p></div>
+  </div>
+  <div class="znote reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.9c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V5.8L12 3z"/><path d="M9 12.2l2 2 4-4.4"/></svg><span>Если заказ опоздал более чем на 20 минут — напиток в подарок. Без споров и «но вы же понимаете».</span></div>
+</div></section>
+
+<section class="sec-pad" style="padding-top:0"><div class="wrap">
+  <div class="gal">
+    <div class="g wide reveal"><img src="img/delivery/sushi.jpg" alt="Суши-сет" loading="lazy"></div>
+    <div class="g reveal"><img src="img/delivery/kitchen.jpg" alt="Печь на кухне" loading="lazy"></div>
+    <div class="g reveal"><img src="img/delivery/courier.jpg" alt="Курьер на маршруте" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section id="order" class="sec-pad"><div class="wrap" style="max-width:720px">
+  <div class="snum reveal"><b>04</b> Заказ</div>
+  <div class="sec-head reveal"><h2>Оформить доставку</h2><p>Оставь контакты — перезвоним в течение 5 минут и подтвердим заказ. Или собери корзину прямо в меню.</p></div>
+  <form id="orderForm" class="reveal" novalidate>
+    <div class="fgrid">
+      <div><label for="fName">Имя</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
+      <div><label for="fPhone">Телефон</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+    </div>
+    <label for="fAddr">Адрес доставки</label>
+    <input id="fAddr" name="addr" type="text" placeholder="Улица, дом, квартира" required>
+    <label for="fMsg">Комментарий к заказу</label>
+    <textarea id="fMsg" name="msg" rows="3" placeholder="Например: к 19:00, этаж, домофон"></textarea>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn primary" id="submitBtn" type="submit" style="width:100%;margin-top:18px">Отправить заказ</button>
+    <p class="fmsg" id="formMsg" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap frow">
+  <span>© SLICE · доставка пиццы и суши · ежедневно 10:00–23:00</span>
+  <span>Демо-концепт NETLINE</span>
+</div></footer>
+
+<div class="cartbar" id="cartbar">
+  <div class="wrap">
+    <div class="sum"><span id="csum">0 ₽</span><small id="ccount">0 позиций</small></div>
+    <button class="btn primary" onclick="openCart()">Оформить заказ</button>
+  </div>
+</div>
+
+<div class="modal" id="cartModal" role="dialog" aria-modal="true">
+  <div class="mbox" style="position:relative">
+    <button class="m-close" onclick="closeCart()" aria-label="Закрыть">✕</button>
+    <h3>Твой заказ</h3>
+    <p class="sub">Минимальный заказ — 400 ₽. Доставка 0 ₽ от 900 ₽, иначе 149 ₽.</p>
+    <div class="clist" id="clist"></div>
+    <div class="promo">
+      <input id="promo" type="text" placeholder="Промокод">
+      <button class="btn ghost" onclick="applyPromo()">Применить</button>
+    </div>
+    <div class="ftot"><span>Сумма заказа</span><span id="tItems">0 ₽</span></div>
+    <div class="ftot"><span>Доставка</span><span id="tShip">149 ₽</span></div>
+    <div class="ftot"><span>Скидка NETLINE10</span><span id="tDisc">—</span></div>
+    <div class="ftot all"><span>Итого</span><span id="tAll">0 ₽</span></div>
+    <form id="cartForm" novalidate>
+      <div class="fgrid">
+        <div><label for="cName">Имя</label><input id="cName" type="text" required></div>
+        <div><label for="cPhone">Телефон</label><input id="cPhone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required></div>
+      </div>
+      <label for="cAddr">Адрес доставки</label>
+      <input id="cAddr" type="text" placeholder="Улица, дом, квартира" required>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" id="cartBtn" type="submit" style="width:100%;margin-top:18px">Заказать</button>
+      <p class="fmsg" id="cartMsg" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){document.documentElement.classList.add('ao')})();
+
+/* reveal */
+(function(){
+  var io=null;
+  try{
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}});
+    },{threshold:.12});
+  }catch(e){io=null}
+  var els=document.querySelectorAll('.reveal');
+  if(io){els.forEach(function(el){io.observe(el)})}
+  else{els.forEach(function(el){el.classList.add('vis')})}
+})();
+
+/* counters */
+(function(){
+  function run(el){
+    var to=parseInt(el.getAttribute('data-count'),10),suf=el.getAttribute('data-suffix')||'';
+    if(isNaN(to)||to===0){return}
+    var cur=0,step=Math.max(1,Math.ceil(to/30));
+    var t=setInterval(function(){cur=Math.min(to,cur+step);el.firstChild.nodeValue=cur+(cur>=to?suf:'');if(cur>=to)clearInterval(t)},40);
+  }
+  try{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.6});
+    document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el)});
+  }catch(e){}
+})();
+
+/* cart */
+var cart={},promo=false;
+function fmt(n){return n.toLocaleString('ru-RU')+' ₽'}
+function add(name,price){cart[name]=cart[name]||{p:price,q:0};cart[name].q++;render();toast()}
+function render(){
+  var items=0,sum=0;
+  for(var k in cart){items+=cart[k].q;sum+=cart[k].p*cart[k].q}
+  document.getElementById('csum').textContent=fmt(sum);
+  document.getElementById('ccount').textContent=items===1?'1 позиция':items+' позиций';
+  document.getElementById('hcount').style.display=items?'inline':'none';
+  document.getElementById('hcount').textContent='('+items+')';
+  var bar=document.getElementById('cartbar');
+  if(items)bar.classList.add('show');else bar.classList.remove('show');
+  var cl=document.getElementById('clist');cl.innerHTML='';
+  for(var k in cart){
+    var r=document.createElement('div');r.className='row';
+    r.innerHTML='<span>'+k+'</span><span class="q"><button onclick="q(k,-1)">−</button><span>'+cart[k].q+'</span><button onclick="q(k,1)">+</button></span><span>'+fmt(cart[k].p*cart[k].q)+'</span>';
+    cl.appendChild(r);
+  }
+  var ship=sum>0?(sum>=900?0:149):0;
+  var disc=promo?Math.round(sum*.1):0;
+  document.getElementById('tItems').textContent=fmt(sum);
+  document.getElementById('tShip').textContent=sum>0?(ship===0?'бесплатно':'149 ₽'):'—';
+  document.getElementById('tDisc').textContent=disc?('− '+fmt(disc)):'—';
+  document.getElementById('tAll').textContent=fmt(Math.max(0,sum-disc+ship));
+  window._totals={items:items,sum:sum,ship:ship,disc:disc};
+}
+function q(k,d){cart[k].q+=d;if(cart[k].q<=0)delete cart[k];render()}
+function applyPromo(){var v=document.getElementById('promo').value.trim().toUpperCase();if(v==='NETLINE10'){promo=true;render();document.getElementById('tDisc').textContent='− 10%';}else{promo=false;render();}}
+function openCart(){document.getElementById('cartModal').classList.add('open');render();document.body.style.overflow='hidden'}
+function closeCart(){document.getElementById('cartModal').classList.remove('open');document.body.style.overflow=''}
+function closeMob(){document.querySelector('.mnav').classList.remove('open')}
+function toast(){var b=document.getElementById('cartbar');b.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){},10)}
+
+/* phone mask */
+function mask(el){
+  el.addEventListener('input',function(){
+    var d=el.value.replace(/\D/g,'');
+    if(d.startsWith('8'))d='7'+d.slice(1);
+    if(!d.startsWith('7'))d='7'+d;
+    d=d.slice(0,11);
+    var out='+7';
+    if(d.length>1)out+=' ('+d.slice(1,4);
+    if(d.length>=5)out+=') '+d.slice(4,7);
+    if(d.length>=8)out+='-'+d.slice(7,9);
+    if(d.length>=10)out+='-'+d.slice(9,11);
+    el.value=out;
+  });
+}
+['fPhone','cPhone'].forEach(function(id){var el=document.getElementById(id);if(el)mask(el)});
+
+/* submit */
+function send(url,payload,msgEl,btn,okText){
+  btn.disabled=true;var old=btn.textContent;btn.textContent='Отправляем…';
+  msgEl.className='fmsg';msgEl.textContent='';
+  fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:payload})
+  .then(function(r){return r.json().catch(function(){return{ok:r.ok}})})
+  .then(function(){
+    btn.textContent=okText;msgEl.className='fmsg ok';msgEl.textContent='Принято! Перезвоним в течение 5 минут и подтвердим заказ.';
+    setTimeout(function(){btn.disabled=false;btn.textContent=old},2500);
+  })
+  .catch(function(){
+    var retry=function(){fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:payload}).then(function(){btn.textContent=okText;msgEl.className='fmsg ok';msgEl.textContent='Принято! Перезвоним в течение 5 минут.'}).catch(function(){btn.disabled=false;btn.textContent=old;msgEl.className='fmsg err';msgEl.textContent='Нет соединения. Попробуйте позже или напишите нам.'})};
+    setTimeout(retry,1500);
+  });
+}
+function valid(name,phone,addr,msgEl){
+  if(!name||name.length<2){msgEl.className='fmsg err';msgEl.textContent='Укажите имя.';return false}
+  if(phone.replace(/\D/g,'').length<11){msgEl.className='fmsg err';msgEl.textContent='Укажите телефон полностью.';return false}
+  if(!addr||addr.length<4){msgEl.className='fmsg err';msgEl.textContent='Укажите адрес доставки.';return false}
+  return true;
+}
+document.getElementById('cartForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var msgEl=document.getElementById('cartMsg'),btn=document.getElementById('cartBtn');
+  var n=document.getElementById('cName').value.trim(),p=document.getElementById('cPhone').value.trim(),a=document.getElementById('cAddr').value.trim();
+  if(!valid(n,p,a,msgEl))return;
+  var t=window._totals||{items:0,sum:0,ship:149,disc:0};
+  if(t.sum<400){msgEl.className='fmsg err';msgEl.textContent='Минимальный заказ — 400 ₽. Добавьте позицию в меню.';return}
+  var lines=[];for(var k in cart){lines.push(k+' × '+cart[k].q)}
+  var payload={name:n,phone:p,message:'Заказ: '+lines.join(', ')+'. Сумма '+t.sum+' ₽, доставка '+(t.ship===0?'бесплатно':t.ship+' ₽')+', скидка '+t.disc+' ₽, адрес: '+a+' (демо-страница SLICE)',_request_id:'demo-delivery-'+Date.now().toString(36)};
+  send('/api/leads',JSON.stringify(payload),msgEl,btn,'Заказ принят!');
+  cart={};promo=false;document.getElementById('promo').value='';render();
+});
+document.getElementById('orderForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var msgEl=document.getElementById('formMsg'),btn=document.getElementById('submitBtn');
+  var n=document.getElementById('fName').value.trim(),p=document.getElementById('fPhone').value.trim(),a=document.getElementById('fAddr').value.trim();
+  if(!valid(n,p,a,msgEl))return;
+  var payload={name:n,phone:p,message:'Заявка на доставку с формы SLICE: '+(document.getElementById('fMsg').value.trim()||'без комментария'),_request_id:'demo-delivery-form-'+Date.now().toString(36)};
+  send('/api/leads',JSON.stringify(payload),msgEl,btn,'Отправлено!');
+  this.reset();
+});
+</script>
+</body>
+</html>
