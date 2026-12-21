@@ -149,6 +149,9 @@ nav.desktop a:hover{background:var(--ink);color:#fff}
 .work h3{font-size:23px;font-weight:800;letter-spacing:-.02em}
 .work .res{margin-top:auto;color:var(--ink2);font-size:14.5px;border-top:1px solid var(--line);padding-top:14px}
 .work .res b{color:var(--ink)}
+.work p{color:var(--ink2);font-size:14.5px;line-height:1.55}
+.tip-go{margin-top:auto;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--acc);border-top:1px solid var(--line);padding-top:14px;transition:.2s}
+.work:hover .tip-go{color:#fff}
 
 /* ---------- демо: строки ---------- */
 .demo-list{border-top:1px solid var(--line2)}
@@ -348,13 +351,13 @@ footer .logo{color:#fff;font-size:18px}
 <header id="hdr"><div class="wrap">
   <a href="#hero" class="logo">NET<i>LINE</i></a>
   <nav class="desktop">
-    <a href="#steps">Этапы</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#demos">Демо</a><a href="#pricing">Цены</a><a href="#brief">AI-Бриф</a><a href="#faq">Вопросы</a>
+    <a href="#steps">Этапы</a><a href="#services">Услуги</a><a href="#tips">Что выбрать</a><a href="#demos">Демо</a><a href="#pricing">Цены</a><a href="#brief">AI-Бриф</a><a href="#faq">Вопросы</a>
   </nav>
   <a href="#contact" class="hcta">Обсудить проект <span aria-hidden="true">→</span></a>
   <button id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
 </div></header>
 <div id="mobileMenu">
-  <a href="#steps">Этапы</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#demos">Демо-сайты</a><a href="#pricing">Цены</a><a href="#brief">AI-Бриф</a><a href="#faq">Вопросы</a>
+  <a href="#steps">Этапы</a><a href="#services">Услуги</a><a href="#tips">Что выбрать</a><a href="#demos">Демо-сайты</a><a href="#pricing">Цены</a><a href="#brief">AI-Бриф</a><a href="#faq">Вопросы</a>
   <a href="#contact" class="hcta">Обсудить проект →</a>
 </div>
 
@@ -378,7 +381,7 @@ footer .logo{color:#fff;font-size:18px}
     </div>
     <div class="hero-stats">
       <div class="hstat"><b data-count="5">5</b><small>дней — средний срок лендинга</small></div>
-      <div class="hstat"><b data-count="6">6</b><small>живых демо — потрогать прямо тут</small></div>
+      <div class="hstat"><b data-count="7">7</b><small>живых демо — потрогать прямо тут</small></div>
       <div class="hstat"><b data-count="24" data-suffix="/7">24<i>/7</i></b><small>связь и поддержка после запуска</small></div>
       <div class="hstat"><b data-count="9900" data-suffix=" ₽">9 900<i> ₽</i></b><small>старт «под ключ» по акции до 31.12</small></div>
     </div>
@@ -416,14 +419,21 @@ footer .logo{color:#fff;font-size:18px}
   <div class="svc-list" id="servicesAcc"></div>
 </div></section>
 
-<section id="works" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>04</b> Портфолио</div>
-  <div class="sec-head reveal"><h2>Свежие проекты</h2><p>Кликните на кейс — карточка с задачей, решением и результатом.</p></div>
-  <div class="works-grid" id="pfGrid"></div>
+<section id="tips" class="sec-pad"><div class="wrap">
+  <div class="snum reveal"><b>04</b> Что выбрать</div>
+  <div class="sec-head reveal"><h2>Подберите формат <br>под ваш бизнес</h2><p>Не нужно разбираться в терминах — вот честные подсказки: какой сайт работает для какой ниши.</p></div>
+  <div class="works-grid">
+    <a class="work reveal" href="/demos/auto.html"><span class="cat">Автосервис · СТО · шиномонтаж</span><h3>Лендинг с онлайн-записью</h3><p>Прайс, запись в три клика, заявки в Telegram. Клиент бронирует слот, не дозваниваясь до мастера.</p><span class="tip-go">Смотреть демо DRIVE.GARAGE →</span></a>
+    <a class="work reveal" href="/demos/barber.html"><span class="cat">Барбершоп · кофейня · пекарня</span><h3>Визитка с прайсом и записью</h3><p>Атмосфера, цены, часы работы и кнопка записи. Малому бизнесу достаточно одного экрана — если он сделан хорошо.</p><span class="tip-go">Смотреть демо BARBER_007 →</span></a>
+    <a class="work reveal" href="/demos/atelier-coffee.html"><span class="cat">Салон · студия · услуги</span><h3>Визитка с записью к мастеру</h3><p>Портфолио работ, прайс-лист и запись на конкретную услугу — посетитель выбирает мастера без звонка.</p><span class="tip-go">Смотреть демо Atelier Coffee →</span></a>
+    <a class="work reveal" href="/demos/store.html"><span class="cat">Магазин · доставка · товары</span><h3>Каталог с корзиной и оплатой</h3><p>Фильтры, поиск, карточки товаров, промокоды. Витрина работает 24/7 и принимает заказы, пока вы спите.</p><span class="tip-go">Смотреть демо ORBIT STORE →</span></a>
+    <a class="work reveal" href="/demos/build/"><span class="cat">Стройка · ЖК · застройщики</span><h3>Презентация проекта</h3><p>Выбор квартир, интерьеры, история проекта. Продажа недвижимости начинается с впечатления — оно здесь.</p><span class="tip-go">Смотреть демо CELESTE TOWERS →</span></a>
+    <a class="work reveal" href="#brief"><span class="cat">Компания · услуги · «о нас»</span><h3>Многостраничник или лендинг?</h3><p>Не уверены в формате? Двухминутный AI-бриф оценит ваш бизнес и подскажет, что принесёт заявки — бесплатно.</p><span class="tip-go">Пройти SMART-бриф →</span></a>
+  </div>
 </div></section>
 
 <section id="demos" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>05</b> Демо-сайты</div>
+  <div class="snum reveal"><b>04</b> Демо-сайты</div>
   <div class="sec-head reveal"><h2>Потрогайте, каким будет ваш сайт</h2><p>Это не картинки — это отдельные живые страницы. Откройте любую и посмотрите с телефона.</p></div>
   <div class="demo-list">
     <a class="demo-line reveal" href="/demos/atelier-coffee.html"><span class="n">01</span><h3>Atelier Coffee</h3><span class="t">Визитка кофейни · фото, меню, бронь</span><span class="go">Открыть →</span></a>
@@ -438,7 +448,7 @@ footer .logo{color:#fff;font-size:18px}
 </div></section>
 
 <section id="pricing" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>06</b> Цены</div>
+  <div class="snum reveal"><b>05</b> Цены</div>
   <div class="sec-head reveal"><h2>Прозрачные тарифы</h2><p>Фиксированная цена в договоре до начала работ. Скрытых доплат в процессе нет: объём меняется — обсуждаем заранее.</p></div>
   <div class="price-grid">
     <div class="pcard reveal"><div class="p-name">Лендинг</div><div class="p-for">Одна страница под рекламу или услугу</div><div class="p-price">от 25 000 ₽ <small>/ проект</small></div><ul class="p-feat"><li>Уникальный дизайн</li><li>Адаптив под все экраны</li><li>Форма заявок в панель и Telegram</li><li>Базовая SEO-настройка</li><li>Срок: от 5 дней</li></ul><button class="p-toggle" type="button">Как проходит оплата <span class="pl">+</span></button><div class="p-pay"><div class="p-pay-inner"><div><b>Предоплата 30% — от 7 500 ₽.</b> С неё стартуем: бриф, прототип, покупка домена — оформляется на вас с первого дня.</div><div><b>Остаток 70% — от 17 500 ₽.</b> Только после приёмки готового сайта.</div><div><b>Домен</b> (от 300 ₽/год) входит в предоплату и оплачивается заранее. Хостинг — бесплатный, сайт работает без ежемесячной платы.</div></div></div><a href="#contact" class="btn ghost">Обсудить</a></div>
@@ -479,13 +489,13 @@ footer .logo{color:#fff;font-size:18px}
 </div></section>
 
 <section id="faq" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>07</b> Вопросы</div>
+  <div class="snum reveal"><b>06</b> Вопросы</div>
   <div class="sec-head reveal"><h2>Частые вопросы</h2></div>
   <div class="faq-list" id="faqList"></div>
 </div></section>
 
 <section id="brief" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>08</b> NETLINE / SMART BRIEF</div>
+  <div class="snum reveal"><b>07</b> NETLINE / SMART BRIEF</div>
   <div class="sec-head reveal"><h2>Опишите идею — получите ТЗ</h2><p>Пишите как удобно. Помощник уберёт лишнее и соберёт понятное описание задачи для разработчика. Всё считается прямо в браузере.</p></div>
   <div class="brief-box reveal">
     <div>
@@ -505,7 +515,7 @@ footer .logo{color:#fff;font-size:18px}
 </div></section>
 
 <section id="contact" class="sec-pad"><div class="wrap">
-  <div class="snum reveal"><b>09</b> Контакты</div>
+  <div class="snum reveal"><b>08</b> Контакты</div>
   <div class="c-grid">
     <div class="reveal">
       <h2>Обсудим ваш проект?</h2>
@@ -536,8 +546,6 @@ footer .logo{color:#fff;font-size:18px}
   <span>© 2026 NETLINE · Веб-разработка, Ставрополь</span>
   <a href="#contact">Заказать проект →</a>
 </div></footer>
-
-<div class="modal-overlay" id="modalOverlay"><div class="modal"><button class="m-close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
 
 <script>
 /* ===== MARQUEE: дублируем для бесшовного цикла ===== */
@@ -577,25 +585,8 @@ function toggle(){var open=d.classList.contains('open');sl.querySelectorAll('.sv
 d.addEventListener('click',function(e){if(e.target.closest('.svc-body'))return;toggle();});
 d.addEventListener('keydown',function(e){if(e.key==='Enter')toggle();});});
 
-/* ===== ПОРТФОЛИО + МОДАЛКА ===== */
-var works=[
-{cat:'Лендинг',title:'Автосервис «Движок»',task:'Старый сайт не приносил записей — клиенты звали только по сарафану.',sol:'Лендинг с онлайн-записью, прайсом и живыми фото работ. Заявки — прямо в Telegram механика.',res:'+64% записей за первый месяц, окупился за 3 недели.'},
-{cat:'Корпоративный сайт',title:'Студия окон «Панорама»',task:'Нужен сайт с каталогом услуг и калькулятором замера.',sol:'10 страниц, калькулятор стоимости окна, админка для правок цен.',res:'60 заявок за 2 месяца с поиска и рекламы.'},
-{cat:'Интернет-магазин',title:'Магазин кофе «Обжарка»',task:'Продажи только в мессенджерах, нужна витрина с оплатой.',sol:'Каталог 40 позиций, корзина, онлайн-оплата, рассылка о новых сортах.',res:'Первые онлайн-заказы в неделю после запуска.'},
-{cat:'Лендинг',title:'Фитнес-тренер Анна',task:'Продажа персональных тренировок и программ питания.',sol:'Лендинг с тарифами, расписанием и формой записи на бесплатную консультацию.',res:'Конверсия страницы 8,2% — выше среднего по нише.'},
-{cat:'Корпоративный сайт',title:'Клининг «Чисто&Блеск»',task:'Выделиться среди десятка одинаковых клинингов города.',sol:'Яркий сайт с калькулятором уборки и галереей «до/после».',res:'Рост обращений втрое за два месяца.'},
-{cat:'Лендинг',title:'NETLINE — этот сайт',task:'Сделать сайт, который сам продаёт услуги веб-разработки.',sol:'Типографика, анимации и форма, шлющая заявки в панель — всё в одном файле.',res:'Вы смотрите на результат прямо сейчас.'}];
-var pg=document.getElementById('pfGrid');
-works.forEach(function(w){var b=document.createElement('button');b.className='work reveal';b.type='button';
-b.innerHTML='<span class="cat">'+w.cat+'</span><h3>'+w.title+'</h3><span class="res"><b>Результат:</b> '+w.res+'</span>';
-b.addEventListener('click',function(){openModal(w);});pg.appendChild(b);watch(b);});
-var mo=document.getElementById('modalOverlay');
-function openModal(w){document.getElementById('modalBody').innerHTML='<span class="m-cat">'+w.cat+'</span><h3>'+w.title+'</h3><p><b>Задача.</b> '+w.task+'</p><p><b>Решение.</b> '+w.sol+'</p><p><b>Результат.</b> '+w.res+'</p><a href="#contact" class="btn solid" onclick="document.getElementById(\'modalOverlay\').classList.remove(\'open\')">Хочу так же →</a>';
-mo.classList.add('open');document.body.style.overflow='hidden';}
-function closeModal(){mo.classList.remove('open');document.body.style.overflow='';}
-document.getElementById('modalClose').addEventListener('click',closeModal);
-mo.addEventListener('click',function(e){if(e.target===mo)closeModal();});
-addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+/* ===== ПОРТФОЛИО удалено — заменено секцией «Что выбрать» ===== */
+
 
 /* ===== FAQ ===== */
 var faqs=[
@@ -688,7 +679,7 @@ if(!io){return;}
 try{
 root.classList.add('ao');
 document.querySelectorAll('.reveal').forEach(function(el){if(io)io.observe(el);});
-var stGroups=['#servicesAcc','#pfGrid','#faqList','.steps','.demo-list','.price-grid'];
+var stGroups=['#servicesAcc','#tips .works-grid','#faqList','.steps','.demo-list','.price-grid'];
 stGroups.forEach(function(sel){var c=document.querySelector(sel);if(!c)return;Array.prototype.forEach.call(c.querySelectorAll('.reveal'),function(el,i){el.style.transitionDelay=Math.min(i*80,560)+'ms';el.addEventListener('transitionend',function(){el.style.transitionDelay='';},{once:true});});});
 }catch(e){try{root.classList.remove('ao');}catch(e2){}}
 })();
