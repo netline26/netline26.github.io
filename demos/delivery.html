@@ -144,7 +144,7 @@ label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:1
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fgrid label{margin-top:0}
 .hp{position:absolute;left:-9999px}
-.fconsent{font-size:12px;opacity:.75;margin-top:10px}.fconsent a{color:inherit}
+.fconsent{font-size:12px;opacity:.85;margin-top:10px}.fconsent a{color:inherit}
 .fmsg{margin-top:14px;font-size:14px;min-height:20px}
 .fmsg.ok{color:var(--ok)}.fmsg.err{color:var(--err)}
 @media(max-width:640px){.fgrid{grid-template-columns:1fr}}
@@ -271,15 +271,15 @@ html.ao .reveal{opacity:0}
   <div class="sec-head reveal"><h2>Оформить доставку</h2><p>Оставь контакты — перезвоним в течение 5 минут и подтвердим заказ. Или собери корзину прямо в меню.</p></div>
   <form id="orderForm" class="reveal" novalidate>
     <div class="fgrid">
-      <div><label for="fName">Имя</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
+      <div><label for="fName">Имя</label><input id="fName" name="name" type="text" autocomplete="name" required maxlength="60"></div>
       <div><label for="fPhone">Телефон</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
     </div>
     <label for="fAddr">Адрес доставки</label>
-    <input id="fAddr" name="addr" type="text" placeholder="Улица, дом, квартира" required>
+    <input id="fAddr" name="addr" type="text" placeholder="Улица, дом, квартира" required maxlength="200">
     <label for="fMsg">Комментарий к заказу</label>
-    <textarea id="fMsg" name="msg" rows="3" placeholder="Например: к 19:00, этаж, домофон"></textarea>
+    <textarea id="fMsg" name="msg" rows="3" placeholder="Например: к 19:00, этаж, домофон" maxlength="500"></textarea>
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="fconsent">Нажимая кнопку, вы соглашаетесь на обработку ваших персональных данных (имя и телефон) для обратной связи.</p>
+    <p class="fconsent">Нажимая кнопку, вы соглашаетесь на обработку данных, указанных в форме (имя, телефон и детали заказа) для обратной связи.</p>
     <button class="btn primary" id="submitBtn" type="submit" style="width:100%;margin-top:18px">Отправить заказ</button>
     <p class="fmsg" id="formMsg" aria-live="polite"></p>
   </form>
@@ -313,13 +313,13 @@ html.ao .reveal{opacity:0}
     <div class="ftot all"><span>Итого</span><span id="tAll">0 ₽</span></div>
     <form id="cartForm" novalidate>
       <div class="fgrid">
-        <div><label for="cName">Имя</label><input id="cName" type="text" required></div>
+        <div><label for="cName">Имя</label><input id="cName" type="text" required maxlength="60"></div>
         <div><label for="cPhone">Телефон</label><input id="cPhone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required></div>
       </div>
       <label for="cAddr">Адрес доставки</label>
-      <input id="cAddr" type="text" placeholder="Улица, дом, квартира" required>
+      <input id="cAddr" type="text" placeholder="Улица, дом, квартира" required maxlength="200">
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="fconsent">Нажимая кнопку, вы соглашаетесь на обработку ваших персональных данных (имя и телефон) для обратной связи.</p>
+      <p class="fconsent">Нажимая кнопку, вы соглашаетесь на обработку данных, указанных в форме (имя, телефон и детали заказа) для обратной связи.</p>
       <button class="btn primary" id="cartBtn" type="submit" style="width:100%;margin-top:18px">Заказать</button>
       <p class="fmsg" id="cartMsg" aria-live="polite"></p>
     </form>
@@ -393,7 +393,7 @@ function toast(){var b=document.getElementById('cartbar');b.classList.add('show'
 /* phone mask */
 function mask(el){
   el.addEventListener('input',function(){
-    var d=el.value.replace(/\D/g,'');
+    var d=el.value.replace(/\D/g,'');if(!d){el.value='';return;}
     if(d.startsWith('8'))d='7'+d.slice(1);
     if(!d.startsWith('7'))d='7'+d;
     d=d.slice(0,11);
